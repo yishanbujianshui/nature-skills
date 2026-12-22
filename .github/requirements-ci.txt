@@ -4,7 +4,7 @@
 annotated-types==0.8.0
 anyio==4.14.2
 attrs==26.1.0
-certifi==2026.7.22
+certifi==2026.10.18
 cffi==2.1.0
 charset-normalizer==3.4.9
 click==8.4.2
@@ -17,12 +17,12 @@ idna==3.18
 iniconfig==2.3.0
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-lxml==5.4.0
-mcp==1.29.0
+lxml==6.1.0
+mcp==1.30.0
 packaging==26.2
 pdfminer.six==20260107
 pdfplumber==0.11.10
-Pillow==12.3.0
+Pillow==13.0.0
 pluggy==1.6.0
 pybliometrics==4.4.1
 pycparser==3.0
@@ -30,9 +30,9 @@ pydantic==2.13.4
 pydantic-core==2.46.4
 pydantic-settings==2.14.2
 Pygments==2.20.0
-PyJWT==2.13.0
+PyJWT==2.15.0
 PyMuPDF==1.28.2
-pypdf==6.14.2
+pypdf==6.21.4
 pypdfium2==5.12.1
 pytest==9.1.1
 python-docx==1.2.0
@@ -48,5 +48,5 @@ toml==0.10.2
 tqdm==4.70.0
 typing-extensions==4.16.0
 typing-inspection==0.4.2
-urllib3==2.7.0
+urllib3==2.8.0
 uvicorn==0.52.1
