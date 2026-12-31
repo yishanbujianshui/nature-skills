@@ -30,6 +30,19 @@
 请从 https://github.com/Yuan1z0825/nature-skills 帮我完整安装所有的技能。
 ```
 
+**Pi、oh-my-pi 和自定义目录**（Node.js 20+，适用于 Windows PowerShell、macOS 和 Linux）
+
+```sh
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --list
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --agent pi
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --agent oh-my-pi
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --dest "./my skills" --dry-run
+```
+
+选一条安装命令，或不带参数运行以交互选择。已有仓库副本时，可用 `node scripts/install.mjs` 替换命令前两项。`--list` 显示主目录中的配置目录和 PATH 命令检测结果，未检测到的目标也可手动选择。Pi 和 oh-my-pi（别名 `omp`）默认分别写入 `~/.pi/agent/skills` 和 `~/.omp/agent/skills`。使用自定义配置时，通过 `--dest` 指向客户端读取的技能目录。去掉 `--dry-run` 才会复制。安装器只补充缺少的目录，包括 `nature-shared`，会保留已有目录和链接。
+
+原命令 `npx skills add Yuan1z0825/nature-skills --global` 的菜单由 [skills CLI](https://github.com/vercel-labs/skills) 管理。在 1.13.1 中，Pi 归入共享目录 `~/.agents/skills`，因此检测到 Pi 时可能没有单独选项。也可用 `npx skills add Yuan1z0825/nature-skills --global --agent pi`。同一客户端请选一种方式安装，避免重复加载。
+
 <a id="4-快速开始"></a>
 
 ## 2. 快速开始
@@ -148,7 +161,7 @@
 | [`nature-paper-card`](skills/nature-paper-card/README.md) | Beta | 精读单篇论文并生成有来源约束的 01–16 节 Paper Card，覆盖方法逻辑、实验—结论证据链、结论边界、批判性分析和可检验研究想法 | “nature paper card”, “论文精读”, “Paper Card”, “证据链”, “结论边界” | [详情](skills/nature-paper-card/README.md) |
 | [`nature-response`](skills/nature-response/README.md) | Beta | 解析返修邮件，为互盲审稿人分别生成独立回复，并提供 cover letter、标红稿、LaTeX 模板和返修包一致性检查 | “response to reviewers”, “rebuttal letter”, “cover letter”, “major revision”, “返修邮件”, “审稿意见回复”, “修回信”, “LaTeX 模板” | [详情](skills/nature-response/README.md) |
 | [`nature-paper2ppt`](skills/nature-paper2ppt/README.md) | Beta | 从科研论文生成中文 PPTX 文献汇报 deck | “paper PPT”, “journal club”, “paper to slides”, “论文汇报” | [详情](skills/nature-paper2ppt/README.md) |
-| [`nature-paper2word`](skills/nature-paper2word/README.md) | Beta | 将学术论文与科研报告 Markdown 编译为符合期刊或学校规范的 Word 文档：声明式格式要求、Word 原生可编辑公式、三线表、公式编号与交叉引用、常用引文样式 | “paper to word”, “论文转 Word”, “学位论文排版”, “期刊投稿排版”, “学术 Word” | [详情](skills/nature-paper2word/README.md) |
+| [`nature-paper2word`](skills/nature-paper2word/README.md) | Beta | 将学术论文与科研报告 Markdown 编译为符合期刊或学校规范的 Word 文档：声明式格式要求、Word 原生可编辑公式、三线表、公式编号与交叉引用、CSL-JSON 与常用引文样式、简体中文拼音排序，并保留学校模板封面与前置件 | “paper to word”, “论文转 Word”, “学位论文排版”, “期刊投稿排版”, “学校模板排版”, “参考文献拼音排序”, “学术 Word” | [详情](skills/nature-paper2word/README.md) |
 | [`nature-image2ppt`](skills/nature-image2ppt/README.md) | Beta | 将幻灯片图片、扫描 PDF 和图片型 PPTX 重建为对象级可编辑 PowerPoint，并执行渲染 QA | “图片转可编辑PPT”, “截图还原PPT”, “扫描PDF转PPTX”, “image to editable PowerPoint” | [详情](skills/nature-image2ppt/README.md) |
 | [`nature-paper-to-patent`](skills/nature-paper-to-patent/README.md) | Beta | 从论文、技术报告或项目材料生成有证据约束的中国发明专利草稿，并支持专利点挖掘、查新和技术交底书迭代 | “paper to patent”, “Chinese patent”, “论文转专利”, “权利要求书”, “技术交底书”, “专利点” | [详情](skills/nature-paper-to-patent/README.md) |
 | [`nature-ref-verifier`](skills/nature-ref-verifier/README.md) | Stable | 参考文献多源交叉验证：逐字段对比作者/标题/年份/卷期/页码，标记卷年冲突、作者编造、页码偏差等 | “verify refs”, “校验文献”, “check references”, “文献验证”, “ref check” | [详情](skills/nature-ref-verifier/README.md) |
@@ -317,4 +330,4 @@ description: >-
 
 ## 8. Star 历史
 
-[![Star History Chart](assets/star-history-20261228T095445Z.svg)](https://star-history.com/#Yuan1z0825/nature-skills&Date)
+[![Star History Chart](assets/star-history-20261231T022445Z.svg)](https://star-history.com/#Yuan1z0825/nature-skills&Date)

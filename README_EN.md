@@ -30,6 +30,19 @@ Copy this message into the chat of an agent that supports skill installation.
 Please install all the skills from https://github.com/Yuan1z0825/nature-skills for me.
 ```
 
+**Pi, oh-my-pi and custom directories** (Node.js 20+ on Windows PowerShell, macOS or Linux)
+
+```sh
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --list
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --agent pi
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --agent oh-my-pi
+npx https://codeload.github.com/Yuan1z0825/nature-skills/tar.gz/refs/heads/main --dest "./my skills" --dry-run
+```
+
+Choose one install command or omit the arguments for an interactive prompt. From a clone, replace the first two words with `node scripts/install.mjs`. `--list` reports configuration directories under your home and commands on PATH. You can select any target even when neither is found. Pi and oh-my-pi (alias `omp`) default to `~/.pi/agent/skills` and `~/.omp/agent/skills` respectively. For custom profiles, point `--dest` at the skills directory your client reads. Remove `--dry-run` to copy files. The installer adds missing directories including `nature-shared` and preserves existing directories and links.
+
+The [skills CLI](https://github.com/vercel-labs/skills) controls the menu in `npx skills add Yuan1z0825/nature-skills --global`. Version 1.13.1 groups Pi under the shared `~/.agents/skills` directory, so it can detect Pi without listing a separate choice. You can also run `npx skills add Yuan1z0825/nature-skills --global --agent pi`. Choose one installation method per client to avoid duplicate discovery.
+
 <a id="4-quick-start"></a>
 
 ## 2. Quick Start
@@ -165,7 +178,7 @@ Select a skill to see instructions and examples. A full installation also includ
 | [`nature-paper-card`](skills/nature-paper-card/README_EN.md) | Beta | Deep-read one paper into a source-grounded Sections 01–16 Paper Card covering method logic, experiment-to-claim evidence, conclusion boundaries, critical analysis, and testable research ideas | "nature paper card", "deep-read paper", "Paper Card", "evidence chain", "conclusion boundaries" | [Details](skills/nature-paper-card/README_EN.md) |
 | [`nature-response`](skills/nature-response/README_EN.md) | Beta | Parse revision emails; create separate mutually blind reviewer responses, cover letters, red-marked manuscripts, LaTeX templates, and revision-package consistency checks | "response to reviewers", "rebuttal letter", "cover letter", "major revision", "revision email", "reviewer-comment response", "LaTeX template" | [Details](skills/nature-response/README_EN.md) |
 | [`nature-paper2ppt`](skills/nature-paper2ppt/README_EN.md) | Beta | Generate Chinese PPTX journal-club or paper-presentation decks from research papers | "paper PPT", "journal club", "paper to slides", "paper presentation" | [Details](skills/nature-paper2ppt/README_EN.md) |
-| [`nature-paper2word`](skills/nature-paper2word/README_EN.md) | Beta | Compile academic Markdown manuscripts into journal- or school-compliant Word: declared typography, native editable equations, three-line tables, equation numbering and cross-references, common citation styles | "paper to word", "manuscript to docx", "thesis formatting", "journal submission docx", "academic Word" | [Details](skills/nature-paper2word/README_EN.md) |
+| [`nature-paper2word`](skills/nature-paper2word/README_EN.md) | Beta | Compile academic Markdown manuscripts into journal- or school-compliant Word: declared typography, native editable equations, three-line tables, equation numbering and cross-references, CSL-JSON and common citation styles, Simplified-Chinese pinyin sorting, and school-template cover/front-matter preservation | "paper to word", "manuscript to docx", "thesis formatting", "journal submission docx", "school template formatting", "pinyin bibliography sorting", "academic Word" | [Details](skills/nature-paper2word/README_EN.md) |
 | [`nature-image2ppt`](skills/nature-image2ppt/README_EN.md) | Beta | Reconstruct slide images, scanned PDFs, and image-only PPTX files as object-level editable PowerPoint with rendered QA | "image to editable PowerPoint", "reconstruct slide screenshot", "scanned PDF to PPTX", "editable PPT" | [Details](skills/nature-image2ppt/README_EN.md) |
 | [`nature-paper-to-patent`](skills/nature-paper-to-patent/README_EN.md) | Beta | Generate evidence-constrained Chinese invention patent drafts and support patent-point mining, prior-art search, and iterative technical disclosure drafting | "paper to patent", "Chinese patent", "paper-to-patent", "claims drafting", "technical disclosure", "patent points" | [Details](skills/nature-paper-to-patent/README_EN.md) |
 | [`nature-ref-verifier`](skills/nature-ref-verifier/README_EN.md) | Stable | Cross-check references across multiple sources and flag author, title, year, volume, issue, and page inconsistencies | "verify refs", "check references", "reference verification", "ref check" | [Details](skills/nature-ref-verifier/README_EN.md) |
@@ -342,4 +355,4 @@ After adding a skill, update the [Skill Index](#6-skill-index) table:
 
 ## 8. Star History
 
-[![Star History Chart](assets/star-history-20261228T095445Z.svg)](https://star-history.com/#Yuan1z0825/nature-skills&Date)
+[![Star History Chart](assets/star-history-20261231T022445Z.svg)](https://star-history.com/#Yuan1z0825/nature-skills&Date)
